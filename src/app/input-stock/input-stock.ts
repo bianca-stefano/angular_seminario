@@ -1,0 +1,44 @@
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Producto } from '../prod-list/producto';
+
+@Component({
+  selector: 'app-input-stock',
+  standalone: false,
+  templateUrl: './input-stock.html',
+  styleUrl: './input-stock.css',
+})
+export class InputStock {
+
+  constructor() { }
+
+  @Input() quantity!: number;
+  @Input() max!: number;
+
+  @Output() quantityChange: EventEmitter<number> = new EventEmitter<number>();
+  @Output() maxReached: EventEmitter<string> = new EventEmitter<string>();
+
+  ngOnInit(): void {
+    
+  }
+
+  upQuantity(): void{
+    if(this.quantity <this.max) {
+      this.quantity++;
+      this.quantityChange.emit(this.quantity);
+    } else {
+      this.maxReached.emit("se alcanzo el maximo");
+    }
+  }
+
+  downQuantity(): void {
+    if(this.quantity>0){
+      this.quantity--;
+      this.quantityChange.emit(this.quantity);
+    }
+  }
+
+  onChangeQuantity(event: { key: any; }): void {
+    console.log(event.key);
+    this.quantityChange.emit(this.quantity);
+  }
+}

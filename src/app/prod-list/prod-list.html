@@ -1,0 +1,47 @@
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Marca</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Imagen</th>
+            <th>Cantidad</th>
+            <th>Compra</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (producto of productos; track producto.nombre) {
+            <tr [ngClass]="{'clearance':producto.clearance}">
+                <td>{{producto.nombre}}</td>
+                <td>{{producto.marca}}</td>
+                <td>{{producto.precio| currency}}</td>
+                @if(producto.stock>0) {
+                <td>{{producto.stock}}</td>
+                } @else {
+                    <span class="badge text-bg-info">Sin stock</span>
+                }
+                <td><img [src]= "producto.imagen" class="foto-producto" [alt]="producto.nombre"> </td>
+                <td>
+    @if (producto.stock > 0) {
+        <app-input-stock 
+            [(quantity)]="producto.quantity" 
+            [max]="producto.stock" 
+            (maxReached)="maxReached($event)">
+        </app-input-stock>
+    } @else {
+        <!-- Opcional: Podés poner un guión o dejarlo vacío si no hay stock -->
+        <span class="text-muted">-</span>
+    }
+</td>
+                <td>
+                <button class="btn btn-primary"(click)="agregarAlCarrito(producto)">Comprar</button>
+                </td>
+            </tr>
+        } @empty {
+            <tr>
+                <td colspan="7"> no hay productos para mostrar</td>
+            </tr>
+        }
+    </tbody>
+</table>

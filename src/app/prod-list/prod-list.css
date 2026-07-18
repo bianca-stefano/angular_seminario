@@ -1,0 +1,19 @@
+.clearance {
+    border: 3px solid goldenrod;
+}
+input {
+    max-width: 20px;
+    border: 3px;
+    margin: 6px;
+}
+
+table {
+  width: 100%; 
+  border-collapse: collapse; 
+}
+
+th, td {
+  padding: 16px; /* 16px arriba/abajo (separa las filas) y 12px a los lados (separa las columnas) */
+  text-align: left;   /* Alineación limpia para los textos */
+  vertical-align: middle; /* Centra verticalmente el contenido de la fila (como las fotos y botones) */
+}

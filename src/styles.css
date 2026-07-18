@@ -1,0 +1,6 @@
+/* You can add global styles to this file, and also import other style files */
+.foto-producto {
+    max-height: 50px; /* Ajusta este valor según el alto de tu fila */
+    width: auto;      /* Mantiene la proporción */
+    display: block;
+}

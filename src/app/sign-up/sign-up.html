@@ -1,0 +1,32 @@
+<form [formGroup]="formSignUp" (submit)="onSubmit()">
+    <div>
+        <label for="username">Usuario</label>
+        <input id="username" type="text" formControlName="username" />
+    </div>
+
+    <div>
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email"/>
+    </div>
+
+    <div [class.invalid]="formSignUp.get('password')?.invalid">
+        <label for="password">Contraseña</label>
+        <input id="password" type="password" formControlName="password"/>
+        <div>
+            <p *ngIf="formSignUp.get('password')?.hasError('required')">la contraseña es obligatoria</p>
+            <p *ngIf="formSignUp.get('password')?.hasError('minlenght')">debe de tener minimo 6 caracteres</p>
+        </div>
+    </div>
+
+    <div>
+        <label for="confPassword">Confirmar contraseña</label>
+        <input id="confPassword" type="password" formControlName="confPassword" />
+        <p *ngIf="formSignUp.hasError('passwordMismatch')">Las contraseñas no coinciden</p>
+    </div>
+
+    <button [disabled]="formSignUp.invalid" type="submit">Sign Up</button>
+</form>
+
+<pre>
+    {{formSignUp.get('username')?.value}}
+</pre>
