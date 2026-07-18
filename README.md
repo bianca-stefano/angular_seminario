@@ -1,5 +1,12 @@
-<<<<<<< HEAD
 # MakeYourLook
+##Datos del alumno
+Bianca Stefano
+48032065
+biancastefano16@gmail.com
+Tandil
+
+##Tematica
+La tematica consta de productos de maquillaje, agregue el sign up de la clase 9, pero siguiendo los pasos del video. A veces la api no carga los productos, pero suele solucionarse apretando home de nuevo y aparecen, no se como solucionar ese problema :) 
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.10.
 
